@@ -55,14 +55,14 @@ plt.title("Выручка по товарам")
 plt.xlabel("Товар")
 plt.ylabel("Выручка, тенге")
 plt.xticks(rotation=45, ha="right")
-save_chart("revenue_by_product.png")
+save_chart("products.png")
 
 # ---------- 4. Задание 5: доли категорий ----------
 plt.figure(figsize=(7, 7))
 by_category.plot(kind="pie", autopct="%1.1f%%", startangle=90)
 plt.title("Доля категорий в общей выручке")
 plt.ylabel("")
-save_chart("revenue_by_category.png")
+save_chart("categories.png")
 
 # ---------- 5. Задание 6: количество проданных товаров ----------
 plt.figure(figsize=(11, 6))
@@ -187,7 +187,7 @@ plt.title("Динамика продаж: выручка по дням")
 plt.xlabel("Дата (ноябрь 2026)")
 plt.ylabel("Выручка, тенге")
 plt.grid(alpha=0.3)
-save_chart("revenue_by_date.png")
+save_chart("daily.png")
 
 plt.figure(figsize=(10, 5))
 plt.plot(daily_qty.index.strftime("%d.%m"), daily_qty.values, marker="o", color="#76B7B2")
@@ -276,7 +276,7 @@ report = f"""# День 3. Исследование данных и поиск �
 - День с максимальной выручкой: **{best_day.date()}** ({fmt(best_value)} тенге)
 - День с минимальной выручкой: **{worst_day.date()}** ({fmt(worst_value)} тенге)
 
-![Динамика продаж](charts/revenue_by_date.png)
+![Динамика продаж](charts/daily.png)
 
 ![Количество по дням](charts/quantity_by_date.png)
 
