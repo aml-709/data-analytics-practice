@@ -1,0 +1,89 @@
+{
+  "original_paid_revenue": 3926405610,
+  "clean_paid_revenue": 3792609066,
+  "difference": 133796544,
+  "difference_percent": 3.408,
+  "explained_by_quarantine": 133796544,
+  "unexplained": 0,
+  "lost_by_reason": {
+    "negative_price": {
+      "rows": 400,
+      "paid_rows": 370,
+      "lost_revenue": 16430957
+    },
+    "price_differs_from_catalog": {
+      "rows": 400,
+      "paid_rows": 369,
+      "lost_revenue": 16081791
+    },
+    "unknown_status": {
+      "rows": 400,
+      "paid_rows": 355,
+      "lost_revenue": 15129509
+    },
+    "invalid_date": {
+      "rows": 400,
+      "paid_rows": 351,
+      "lost_revenue": 14138812
+    },
+    "non_positive_quantity": {
+      "rows": 400,
+      "paid_rows": 368,
+      "lost_revenue": 13873903
+    },
+    "invalid_quantity": {
+      "rows": 300,
+      "paid_rows": 276,
+      "lost_revenue": 13867293
+    },
+    "missing_sale_id (связь по sale_id невозможна)": {
+      "rows": 300,
+      "paid_rows": 263,
+      "lost_revenue": 11547831
+    },
+    "missing_date": {
+      "rows": 111,
+      "paid_rows": 99,
+      "lost_revenue": 4861904
+    },
+    "missing_customer_id": {
+      "rows": 94,
+      "paid_rows": 90,
+      "lost_revenue": 4516982
+    },
+    "missing_category": {
+      "rows": 97,
+      "paid_rows": 88,
+      "lost_revenue": 4347563
+    },
+    "missing_price": {
+      "rows": 95,
+      "paid_rows": 84,
+      "lost_revenue": 4286423
+    },
+    "missing_order_id": {
+      "rows": 102,
+      "paid_rows": 93,
+      "lost_revenue": 4050733
+    },
+    "missing_status": {
+      "rows": 105,
+      "paid_rows": 96,
+      "lost_revenue": 3742075
+    },
+    "missing_product_id": {
+      "rows": 99,
+      "paid_rows": 83,
+      "lost_revenue": 3694157
+    },
+    "missing_quantity": {
+      "rows": 97,
+      "paid_rows": 91,
+      "lost_revenue": 3226611
+    }
+  },
+  "lost_rows_total": 3400,
+  "duplicates_paid_revenue_not_double_counted": 41502124,
+  "clean_rows_with_values_different_from_original": 0,
+  "clean_rows_not_found_in_original": 0
+}

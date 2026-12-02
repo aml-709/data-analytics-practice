@@ -1,0 +1,63 @@
+{
+  "rules_version": "1.0",
+  "source_file": "sales_corrupted.csv",
+  "source_sha256": "d3ba62ffe329d0c769a0cbafba7c4875a6262d1b81f7ac03d00f75bb6cc2897c",
+  "input_rows": 101000,
+  "outcomes": {
+    "clean": 96600,
+    "duplicates": 1000,
+    "quarantine": 3400
+  },
+  "quarantine_by_primary_reason": {
+    "invalid_date": 400,
+    "negative_price": 400,
+    "non_positive_quantity": 400,
+    "price_differs_from_catalog": 400,
+    "unknown_status": 400,
+    "invalid_quantity": 300,
+    "missing_sale_id": 300,
+    "missing_date": 111,
+    "missing_status": 105,
+    "missing_order_id": 102,
+    "missing_product_id": 99,
+    "missing_category": 97,
+    "missing_quantity": 97,
+    "missing_price": 95,
+    "missing_customer_id": 94
+  },
+  "quarantine_by_any_reason": {
+    "invalid_date": 400,
+    "negative_price": 400,
+    "non_positive_quantity": 400,
+    "price_differs_from_catalog": 400,
+    "unknown_status": 400,
+    "invalid_quantity": 300,
+    "missing_sale_id": 300,
+    "missing_date": 111,
+    "missing_status": 105,
+    "missing_order_id": 102,
+    "missing_product_id": 99,
+    "missing_category": 97,
+    "missing_quantity": 97,
+    "missing_price": 95,
+    "missing_customer_id": 94
+  },
+  "quarantine_rows_with_several_reasons": 0,
+  "duplicates_with_different_content": 0,
+  "corrections_applied_to_clean_rows": {
+    "status_normalized": 1200,
+    "category_normalized": 1000,
+    "price_comma_converted": 1000,
+    "date_dotted_converted": 1000,
+    "whitespace_trimmed_other_fields": 0,
+    "header_normalized": 1
+  },
+  "balance": {
+    "input": 101000,
+    "clean_plus_duplicates_plus_quarantine": 101000,
+    "ok": true
+  },
+  "quarantine_share": 0.033663,
+  "duplicates_share": 0.009901,
+  "clean_share": 0.956436
+}
