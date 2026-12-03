@@ -1,0 +1,207 @@
+{
+  "seed": 42,
+  "as_of": "2026-01-01",
+  "last_order_date": "2025-12-31",
+  "params": {
+    "new_days": 30,
+    "regular_orders": 3,
+    "at_risk_days": 90,
+    "at_risk_min_orders": 2,
+    "alt_at_risk_days": 60,
+    "backtest_days": 184
+  },
+  "data": {
+    "paid_lines_total": 87062,
+    "paid_lines_used": 87062,
+    "paid_revenue_total": 3792609066,
+    "paid_revenue_used": 3792609066,
+    "paid_revenue_excluded": 0,
+    "orders_with_conflicts": 0,
+    "orders_excluded": 0,
+    "orders": 59787,
+    "customers": 11915,
+    "sales_rows": 96600
+  },
+  "overlaps": {
+    "matches_at_risk": 2341,
+    "matches_regular": 10459,
+    "matches_new": 64,
+    "matches_several_rules": 1833,
+    "matches_no_rule": 884
+  },
+  "summary": [
+    {
+      "segment": "Новые",
+      "customers": 61,
+      "orders": 71,
+      "revenue": 5707110,
+      "avg_check": 80382.0,
+      "avg_revenue_per_customer": 93559.0,
+      "customers_share_pct": 0.5,
+      "revenue_share_pct": 0.2
+    },
+    {
+      "segment": "Постоянные",
+      "customers": 8629,
+      "orders": 49112,
+      "revenue": 3109297801,
+      "avg_check": 63310.0,
+      "avg_revenue_per_customer": 360331.0,
+      "customers_share_pct": 72.4,
+      "revenue_share_pct": 82.0
+    },
+    {
+      "segment": "В зоне риска",
+      "customers": 2341,
+      "orders": 9225,
+      "revenue": 589058592,
+      "avg_check": 63855.0,
+      "avg_revenue_per_customer": 251627.0,
+      "customers_share_pct": 19.7,
+      "revenue_share_pct": 15.5
+    },
+    {
+      "segment": "Прочие",
+      "customers": 884,
+      "orders": 1379,
+      "revenue": 88545563,
+      "avg_check": 64210.0,
+      "avg_revenue_per_customer": 100165.0,
+      "customers_share_pct": 7.4,
+      "revenue_share_pct": 2.3
+    },
+    {
+      "segment": "Итого",
+      "customers": 11915,
+      "orders": 59787,
+      "revenue": 3792609066,
+      "avg_check": 63435.0,
+      "avg_revenue_per_customer": 318305.0,
+      "customers_share_pct": 100.0,
+      "revenue_share_pct": 100.0
+    }
+  ],
+  "threshold_comparison": [
+    {
+      "threshold": 60,
+      "customers": 3729,
+      "customers_share": 0.31296684851028117,
+      "revenue": 1012303999,
+      "revenue_share": 0.2669149341215017,
+      "normal_pauses_longer_share": 0.35271139705882354,
+      "backtest_flagged": 2447,
+      "backtest_return_flagged": 0.9280751941152432,
+      "backtest_return_others": 0.935588927085218
+    },
+    {
+      "threshold": 75,
+      "customers": 2950,
+      "customers_share": 0.24758707511540076,
+      "revenue": 768336887,
+      "revenue_share": 0.20258794767116658,
+      "normal_pauses_longer_share": 0.27189171122994654,
+      "backtest_flagged": 1722,
+      "backtest_return_flagged": 0.9250871080139372,
+      "backtest_return_others": 0.9355406269993602
+    },
+    {
+      "threshold": 90,
+      "customers": 2341,
+      "customers_share": 0.19647503147293327,
+      "revenue": 589058592,
+      "revenue_share": 0.15531750880437303,
+      "normal_pauses_longer_share": 0.20897393048128343,
+      "backtest_flagged": 1207,
+      "backtest_return_flagged": 0.927920463960232,
+      "backtest_return_others": 0.9342396926259791
+    },
+    {
+      "threshold": 105,
+      "customers": 1843,
+      "customers_share": 0.1546789760805707,
+      "revenue": 440927249,
+      "revenue_share": 0.11625960950017937,
+      "normal_pauses_longer_share": 0.16149314839572193,
+      "backtest_flagged": 792,
+      "backtest_return_flagged": 0.9255050505050505,
+      "backtest_return_others": 0.9341409078251184
+    },
+    {
+      "threshold": 120,
+      "customers": 1420,
+      "customers_share": 0.11917750734368443,
+      "revenue": 318710196,
+      "revenue_share": 0.08403454995063285,
+      "normal_pauses_longer_share": 0.12364221256684492,
+      "backtest_flagged": 490,
+      "backtest_return_flagged": 0.9244897959183673,
+      "backtest_return_others": 0.9338588989845003
+    }
+  ],
+  "pause_stats": {
+    "pauses_count": 47872,
+    "pause_median": 40.0,
+    "pause_p75": 80.0,
+    "pause_p90": 132.0,
+    "backtest_cutoff": "2025-07-01",
+    "backtest_customers": 7974,
+    "backtest_return_all": 0.9332831703034863
+  },
+  "checks": [
+    {
+      "name": "каждый клиент встречается ровно один раз",
+      "ok": true,
+      "detail": "11915 строк в RFM = 11915 клиентов"
+    },
+    {
+      "name": "Monetary клиентов = выручка оплаченных строк",
+      "ok": true,
+      "detail": "сравнение по каждому клиенту"
+    },
+    {
+      "name": "сумма Monetary = выручка оплаченных заказов",
+      "ok": true,
+      "detail": "3 792 609 066 = 3 792 609 066"
+    },
+    {
+      "name": "вся выручка paid = использованная + исключённая (заказы с неразрешимым клиентом)",
+      "ok": true,
+      "detail": "исключено 0 тенге"
+    },
+    {
+      "name": "Frequency считает заказы, а не строки",
+      "ok": true,
+      "detail": "59787 заказов при 87062 строках"
+    },
+    {
+      "name": "дата наблюдения = день после последней даты оплаченного заказа",
+      "ok": true,
+      "detail": "2026-01-01"
+    },
+    {
+      "name": "каждому клиенту назначен ровно один допустимый сегмент",
+      "ok": true,
+      "detail": "11915 клиентов в сегментах из 11915"
+    },
+    {
+      "name": "выручка по сегментам = общая Monetary",
+      "ok": true,
+      "detail": "сумма по сегментам"
+    },
+    {
+      "name": "доли клиентов в сумме дают 100,0%",
+      "ok": true,
+      "detail": "100.0%"
+    },
+    {
+      "name": "доли выручки в сумме дают 100,0%",
+      "ok": true,
+      "detail": "100.0%"
+    },
+    {
+      "name": "сегменты соответствуют правилам с учётом приоритета (независимый пересчёт)",
+      "ok": true,
+      "detail": "под несколько правил подходят 1833 клиентов, каждый попал ровно в один сегмент"
+    }
+  ]
+}
