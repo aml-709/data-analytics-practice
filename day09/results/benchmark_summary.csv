@@ -1,0 +1,7 @@
+stage,query,median_s,min_s,max_s,speedup_vs_before,result_equals_before
+before,q1,0.283127,0.268106,0.365376,1.00,True
+before,q2,0.099622,0.098298,0.102247,1.00,True
+index,q1,0.609987,0.519085,0.856730,0.46,True
+index,q2,0.019204,0.018814,0.022683,5.19,True
+covering_extra,q1,0.138116,0.134798,0.152432,2.05,True
+covering_extra,q2,0.005345,0.005127,0.005704,18.64,True

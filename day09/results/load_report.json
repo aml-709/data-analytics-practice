@@ -1,0 +1,26 @@
+{
+  "batches": 20,
+  "rows_loaded": 1000000,
+  "load_seconds": 3.35,
+  "db_size_bytes": 52715520,
+  "sql": {
+    "count": 1000000,
+    "distinct_sale_id": 1000000,
+    "paid_revenue": 39182109910,
+    "date_min": "2025-01-01",
+    "date_max": "2025-12-31"
+  },
+  "csv": {
+    "rows": 1000000,
+    "paid_revenue": 39182109910,
+    "date_min": "2025-01-01",
+    "date_max": "2025-12-31"
+  },
+  "checks": {
+    "count_csv_equals_sql": true,
+    "distinct_sale_id_equals_count": true,
+    "paid_revenue_csv_equals_sql": true,
+    "date_range_csv_equals_sql": true,
+    "count_is_n_rows": true
+  }
+}

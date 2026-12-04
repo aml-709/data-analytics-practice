@@ -1,0 +1,28 @@
+=== q1: SELECT category, SUM(price * quantity) AS revenue ...
+--- before (индексы: нет)
+    SCAN sales_large
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+--- index (индексы: idx_sales_status_date)
+    SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>?)
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+--- covering_extra (индексы: idx_sales_covering)
+    SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>?)
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+
+=== q2: SELECT category, SUM(price * quantity) AS revenue ...
+--- before (индексы: нет)
+    SCAN sales_large
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+--- index (индексы: idx_sales_status_date)
+    SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>? AND date<?)
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+--- covering_extra (индексы: idx_sales_covering)
+    SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>? AND date<?)
+    USE TEMP B-TREE FOR GROUP BY
+    USE TEMP B-TREE FOR ORDER BY
+

@@ -1,0 +1,361 @@
+{
+  "environment": {
+    "python": "3.12.9",
+    "sqlite": "3.45.3",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "cpu_count": 12,
+    "page_size": 4096,
+    "journal_mode": "delete",
+    "cache_size_kib": 65536,
+    "warmup_runs": 1,
+    "measured_runs": 5
+  },
+  "parameters": {
+    "q1_start": "2025-07-01",
+    "q2_start": "2025-11-24",
+    "q2_end": "2025-11-30",
+    "seed": 42,
+    "rows": 1000000
+  },
+  "queries_sql": {
+    "q1": "SELECT category, SUM(price * quantity) AS revenue\nFROM sales_large\nWHERE status = 'paid' AND date >= :q1_start\nGROUP BY category\nORDER BY revenue DESC;",
+    "q2": "SELECT category, SUM(price * quantity) AS revenue\nFROM sales_large\nWHERE status = 'paid' AND date BETWEEN :q2_start AND :q2_end\nGROUP BY category\nORDER BY revenue DESC;"
+  },
+  "selectivity": {
+    "q1": {
+      "matched_rows": 487777,
+      "share": 0.487777
+    },
+    "q2": {
+      "matched_rows": 20433,
+      "share": 0.020433
+    }
+  },
+  "stages": {
+    "before": {
+      "create_index_seconds": null,
+      "sizes": {
+        "file_bytes": 52715520,
+        "page_size": 4096,
+        "pages": 12870,
+        "free_pages": 0
+      },
+      "indexes": [],
+      "queries": {
+        "q1": {
+          "times": [
+            0.27362280001398176,
+            0.31440230004955083,
+            0.36537619994487613,
+            0.283126899972558,
+            0.2681060000322759
+          ],
+          "median": 0.283126899972558,
+          "min": 0.2681060000322759,
+          "max": 0.36537619994487613,
+          "result": [
+            [
+              "Электроника",
+              10383949277
+            ],
+            [
+              "Спорт",
+              5184982528
+            ],
+            [
+              "Дом",
+              4758335421
+            ],
+            [
+              "Книги",
+              928548849
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SCAN sales_large",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        },
+        "q2": {
+          "times": [
+            0.10224739997647703,
+            0.09915739996358752,
+            0.09962200000882149,
+            0.09829839994199574,
+            0.10129770007915795
+          ],
+          "median": 0.09962200000882149,
+          "min": 0.09829839994199574,
+          "max": 0.10224739997647703,
+          "result": [
+            [
+              "Электроника",
+              430576413
+            ],
+            [
+              "Спорт",
+              214755514
+            ],
+            [
+              "Дом",
+              201438955
+            ],
+            [
+              "Книги",
+              39672029
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SCAN sales_large",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        }
+      }
+    },
+    "index": {
+      "create_index_seconds": 1.3567795000271872,
+      "sizes": {
+        "file_bytes": 77250560,
+        "page_size": 4096,
+        "pages": 18860,
+        "free_pages": 0
+      },
+      "indexes": [
+        "idx_sales_status_date"
+      ],
+      "queries": {
+        "q1": {
+          "times": [
+            0.8567295999964699,
+            0.60998720000498,
+            0.5293002999387681,
+            0.6266745000611991,
+            0.519084999919869
+          ],
+          "median": 0.60998720000498,
+          "min": 0.519084999919869,
+          "max": 0.8567295999964699,
+          "result": [
+            [
+              "Электроника",
+              10383949277
+            ],
+            [
+              "Спорт",
+              5184982528
+            ],
+            [
+              "Дом",
+              4758335421
+            ],
+            [
+              "Книги",
+              928548849
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        },
+        "q2": {
+          "times": [
+            0.019203700008802116,
+            0.018814000068232417,
+            0.019190100021660328,
+            0.01924790011253208,
+            0.022682800074107945
+          ],
+          "median": 0.019203700008802116,
+          "min": 0.018814000068232417,
+          "max": 0.022682800074107945,
+          "result": [
+            [
+              "Электроника",
+              430576413
+            ],
+            [
+              "Спорт",
+              214755514
+            ],
+            [
+              "Дом",
+              201438955
+            ],
+            [
+              "Книги",
+              39672029
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>? AND date<?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        }
+      }
+    },
+    "covering_extra": {
+      "create_index_seconds": 2.022192799951881,
+      "sizes": {
+        "file_bytes": 95178752,
+        "page_size": 4096,
+        "pages": 23237,
+        "free_pages": 0
+      },
+      "indexes": [
+        "idx_sales_covering"
+      ],
+      "queries": {
+        "q1": {
+          "times": [
+            0.13750630000140518,
+            0.1347982999868691,
+            0.15243180003017187,
+            0.13811560010071844,
+            0.13939129991922528
+          ],
+          "median": 0.13811560010071844,
+          "min": 0.1347982999868691,
+          "max": 0.15243180003017187,
+          "result": [
+            [
+              "Электроника",
+              10383949277
+            ],
+            [
+              "Спорт",
+              5184982528
+            ],
+            [
+              "Дом",
+              4758335421
+            ],
+            [
+              "Книги",
+              928548849
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        },
+        "q2": {
+          "times": [
+            0.005703900009393692,
+            0.005126900039613247,
+            0.0053452999563887715,
+            0.00531470007263124,
+            0.005359399947337806
+          ],
+          "median": 0.0053452999563887715,
+          "min": 0.005126900039613247,
+          "max": 0.005703900009393692,
+          "result": [
+            [
+              "Электроника",
+              430576413
+            ],
+            [
+              "Спорт",
+              214755514
+            ],
+            [
+              "Дом",
+              201438955
+            ],
+            [
+              "Книги",
+              39672029
+            ]
+          ],
+          "result_equals_before": true,
+          "plan": [
+            "SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>? AND date<?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        }
+      }
+    }
+  },
+  "correctness": {
+    "csv_expected": {
+      "q1": [
+        [
+          "Электроника",
+          10383949277
+        ],
+        [
+          "Спорт",
+          5184982528
+        ],
+        [
+          "Дом",
+          4758335421
+        ],
+        [
+          "Книги",
+          928548849
+        ]
+      ],
+      "q2": [
+        [
+          "Электроника",
+          430576413
+        ],
+        [
+          "Спорт",
+          214755514
+        ],
+        [
+          "Дом",
+          201438955
+        ],
+        [
+          "Книги",
+          39672029
+        ]
+      ]
+    },
+    "sql_before_equals_csv": {
+      "q1": true,
+      "q2": true
+    },
+    "results_equal_across_stages": true
+  },
+  "db_file_bytes_restored": 52715520,
+  "insert_overhead": {
+    "no_index": {
+      "times": [
+        0.2547065999824554,
+        0.42253960005473346,
+        0.3403650000691414
+      ],
+      "median": 0.3403650000691414,
+      "file_bytes": 10534912
+    },
+    "with_index": {
+      "times": [
+        0.5784761999966577,
+        0.6891159999649972,
+        0.5639889999292791
+      ],
+      "median": 0.5784761999966577,
+      "file_bytes": 16125952
+    },
+    "rows": 200000,
+    "slowdown": 1.699576043010141,
+    "size_growth": 1.530715396578538
+  }
+}

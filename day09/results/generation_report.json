@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "n_rows": 1000000,
+  "batch_size": 50000,
+  "batches": 20,
+  "header_lines_in_file": 1,
+  "csv_size_bytes": 60008175,
+  "csv_sha256": "8a93f15c657047b6bd26fdb8359f82510fb282e0a0abe5005d99ad0bdcc884dd",
+  "rows": 1000000,
+  "sale_id_unique_1_to_n": true,
+  "duplicate_sale_ids": 0,
+  "sale_id_out_of_range": 0,
+  "nulls": 0,
+  "header_ok_in_every_batch": true,
+  "date_min": "2025-01-01",
+  "date_max": "2025-12-31",
+  "dates_in_expected_range": true,
+  "status_counts": {
+    "cancelled": 40214,
+    "paid": 900143,
+    "returned": 59643
+  },
+  "paid_revenue": 39182109910
+}
