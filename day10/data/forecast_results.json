@@ -1,0 +1,198 @@
+{
+  "seed": 42,
+  "scenario": "прогноз на 1 день вперёд с ежедневным обновлением",
+  "data": {
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "days": 365,
+    "days_with_paid_sales": 365,
+    "missing_days_filled_with_zero": [],
+    "missing_days_with_other_rows": 0
+  },
+  "split": {
+    "train": [
+      "2025-01-01",
+      "2025-12-01",
+      335
+    ],
+    "validation": [
+      "2025-11-02",
+      "2025-12-01",
+      30
+    ],
+    "test": [
+      "2025-12-02",
+      "2025-12-31",
+      30
+    ]
+  },
+  "mean_daily_revenue_test": 14550384.5,
+  "window_selection": {
+    "scores_validation_mae": {
+      "7": 1367600.0000000005,
+      "14": 1330556.7785714285
+    },
+    "chosen_window": 14
+  },
+  "validation_metrics": {
+    "naive7": {
+      "mae": 1853856.9333333333,
+      "mae_pct_of_mean": 0.14942121195156094,
+      "bias": 148050.33333333334
+    },
+    "rolling7": {
+      "mae": 1367600.0000000005,
+      "mae_pct_of_mean": 0.11022881312503734,
+      "bias": 58453.01904761891
+    },
+    "rolling14": {
+      "mae": 1330556.7785714285,
+      "mae_pct_of_mean": 0.1072431226216742,
+      "bias": 241995.31190476188
+    }
+  },
+  "test_metrics": {
+    "naive7": {
+      "mae": 1773753.4,
+      "mae_pct_of_mean": 0.12190422871643013,
+      "bias": 405265.73333333334
+    },
+    "rolling7": {
+      "mae": 1439202.761904762,
+      "mae_pct_of_mean": 0.09891166531748778,
+      "bias": 229430.55238095243
+    },
+    "rolling14": {
+      "mae": 1451426.1571428566,
+      "mae_pct_of_mean": 0.09975173901025479,
+      "bias": 519572.9285714286
+    }
+  },
+  "alternative_model": "rolling14",
+  "selection": {
+    "candidates": [
+      "naive7",
+      "rolling14"
+    ],
+    "best_by_test": "rolling14",
+    "best_by_validation": "rolling14",
+    "same_winner": true
+  },
+  "paired_difference_naive_minus_alt": {
+    "mean": 322327.24285714293,
+    "two_se": 398543.63851532096,
+    "within_noise": true
+  },
+  "next_day": {
+    "target_date": "2026-01-01",
+    "naive7": 12270811.0,
+    "rolling7": 13898160.142857144,
+    "rolling14": 14550927.714285715
+  },
+  "weekday_pattern": [
+    {
+      "weekday_num": 0,
+      "weekday": "Пн",
+      "index": 0.9873106996,
+      "se2": 0.027389026,
+      "days": 52,
+      "differs_from_1": false
+    },
+    {
+      "weekday_num": 1,
+      "weekday": "Вт",
+      "index": 0.9743770816,
+      "se2": 0.031867346,
+      "days": 52,
+      "differs_from_1": false
+    },
+    {
+      "weekday_num": 2,
+      "weekday": "Ср",
+      "index": 1.0010914974,
+      "se2": 0.0333362381,
+      "days": 53,
+      "differs_from_1": false
+    },
+    {
+      "weekday_num": 3,
+      "weekday": "Чт",
+      "index": 0.9909864818,
+      "se2": 0.0350238952,
+      "days": 52,
+      "differs_from_1": false
+    },
+    {
+      "weekday_num": 4,
+      "weekday": "Пт",
+      "index": 1.0398223955,
+      "se2": 0.0295446576,
+      "days": 52,
+      "differs_from_1": true
+    },
+    {
+      "weekday_num": 5,
+      "weekday": "Сб",
+      "index": 0.9990893787,
+      "se2": 0.0374517898,
+      "days": 52,
+      "differs_from_1": false
+    },
+    {
+      "weekday_num": 6,
+      "weekday": "Вс",
+      "index": 1.0073014751,
+      "se2": 0.0325596687,
+      "days": 52,
+      "differs_from_1": false
+    }
+  ],
+  "backtest": {
+    "days": 351,
+    "period": [
+      "2025-01-15",
+      "2025-12-31"
+    ],
+    "metrics": {
+      "naive7": {
+        "mae": 1440031.641025641,
+        "mae_pct_of_mean": 0.1381230621750131,
+        "bias": 87759.09971509971
+      },
+      "rolling7": {
+        "mae": 1072195.993894994,
+        "mae_pct_of_mean": 0.10284148605448681,
+        "bias": 45286.70777370774
+      },
+      "rolling14": {
+        "mae": 1053857.014855515,
+        "mae_pct_of_mean": 0.10108247196762125,
+        "bias": 101256.68152218149
+      }
+    },
+    "boundary_effect": {
+      "naive7": {
+        "first_7_days_of_month": 1440044.1038961038,
+        "other_days": 1440028.1386861315
+      },
+      "rolling7": {
+        "first_7_days_of_month": 1089254.625231911,
+        "other_days": 1067402.1449426487
+      },
+      "rolling14": {
+        "first_7_days_of_month": 1147451.0899814472,
+        "other_days": 1027555.030239833
+      }
+    },
+    "paired_difference_naive_minus_alt": {
+      "mean": 386174.62617012614,
+      "two_se": 101690.19467168504,
+      "within_noise": false
+    }
+  },
+  "leakage_demo": {
+    "days": 27,
+    "mae_leaky": 1409572.2530864195,
+    "mae_honest": 1492745.802469136
+  }
+}
