@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "status": "ok",
+  "mode": "benchmark",
+  "run": {
+    "started_at": "2026-12-07T14:11:13",
+    "finished_at": "2026-12-07T14:11:36",
+    "duration_s": 23.44,
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "seed": 42,
+  "seed_is_placeholder": true,
+  "error": null,
+  "warnings": [
+    "seed 42 — заглушка из стартового кода: укажите свой seed в day06/config.py"
+  ],
+  "stages": [
+    {
+      "name": "preflight",
+      "title": "проверка окружения",
+      "status": "ok",
+      "seconds": 0.11,
+      "checks": 9
+    },
+    {
+      "name": "generate_million",
+      "title": "день 9: генерация 1m",
+      "status": "ok",
+      "seconds": 3.41
+    },
+    {
+      "name": "load_million",
+      "title": "день 9: загрузка в SQLite",
+      "status": "ok",
+      "seconds": 4.12
+    },
+    {
+      "name": "benchmark",
+      "title": "день 9: замеры запросов",
+      "status": "ok",
+      "seconds": 12.57
+    },
+    {
+      "name": "tests",
+      "title": "тесты дня 9",
+      "status": "ok",
+      "seconds": 2.74
+    },
+    {
+      "name": "guard",
+      "title": "защита от больших файлов",
+      "status": "ok",
+      "seconds": 0.48,
+      "limit_mb": 20
+    }
+  ],
+  "data": {
+    "rows": 1000000,
+    "batches": 20,
+    "csv_sha256": "8a93f15c657047b6bd26fdb8359f82510fb282e0a0abe5005d99ad0bdcc884dd",
+    "csv_size_bytes": 60008175,
+    "paid_revenue": 39182109910,
+    "date_min": "2025-01-01",
+    "date_max": "2025-12-31",
+    "sale_id_unique": true,
+    "db_rows": 1000000,
+    "db_distinct_sale_id": 1000000,
+    "db_size_bytes": 52715520
+  },
+  "queries": {
+    "q1_start": "2025-07-01",
+    "q2_period": [
+      "2025-11-24",
+      "2025-11-30"
+    ],
+    "selectivity": {
+      "q1": {
+        "matched_rows": 487777,
+        "share": 0.487777
+      },
+      "q2": {
+        "matched_rows": 20433,
+        "share": 0.020433
+      }
+    },
+    "plans": {
+      "before": {
+        "q1": [
+          "SCAN sales_large",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "q2": [
+          "SCAN sales_large",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "index": {
+        "q1": [
+          "SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>?)",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "q2": [
+          "SEARCH sales_large USING INDEX idx_sales_status_date (status=? AND date>? AND date<?)",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "covering_extra": {
+        "q1": [
+          "SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>?)",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "q2": [
+          "SEARCH sales_large USING COVERING INDEX idx_sales_covering (status=? AND date>? AND date<?)",
+          "USE TEMP B-TREE FOR GROUP BY",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      }
+    },
+    "indexes": {
+      "before": [],
+      "index": [
+        "idx_sales_status_date"
+      ],
+      "covering_extra": [
+        "idx_sales_covering"
+      ]
+    }
+  },
+  "correctness": {
+    "load_checks": {
+      "count_csv_equals_sql": true,
+      "distinct_sale_id_equals_count": true,
+      "paid_revenue_csv_equals_sql": true,
+      "date_range_csv_equals_sql": true,
+      "count_is_n_rows": true
+    },
+    "csv_expected": {
+      "q1": [
+        [
+          "Электроника",
+          10383949277
+        ],
+        [
+          "Спорт",
+          5184982528
+        ],
+        [
+          "Дом",
+          4758335421
+        ],
+        [
+          "Книги",
+          928548849
+        ]
+      ],
+      "q2": [
+        [
+          "Электроника",
+          430576413
+        ],
+        [
+          "Спорт",
+          214755514
+        ],
+        [
+          "Дом",
+          201438955
+        ],
+        [
+          "Книги",
+          39672029
+        ]
+      ]
+    },
+    "sql_before_equals_csv": {
+      "q1": true,
+      "q2": true
+    },
+    "results_equal_across_stages": true
+  },
+  "timings": {
+    "load_seconds": 2.48,
+    "create_index_seconds": {
+      "before": null,
+      "index": 0.8929780999897048,
+      "covering_extra": 1.4195633999770507
+    },
+    "queries": [
+      {
+        "stage": "before",
+        "query": "q1",
+        "median_s": 0.223145,
+        "speedup_vs_before": 1.0
+      },
+      {
+        "stage": "before",
+        "query": "q2",
+        "median_s": 0.079646,
+        "speedup_vs_before": 1.0
+      },
+      {
+        "stage": "index",
+        "query": "q1",
+        "median_s": 0.438185,
+        "speedup_vs_before": 0.51
+      },
+      {
+        "stage": "index",
+        "query": "q2",
+        "median_s": 0.020767,
+        "speedup_vs_before": 3.84
+      },
+      {
+        "stage": "covering_extra",
+        "query": "q1",
+        "median_s": 0.129508,
+        "speedup_vs_before": 1.72
+      },
+      {
+        "stage": "covering_extra",
+        "query": "q2",
+        "median_s": 0.004958,
+        "speedup_vs_before": 16.07
+      }
+    ],
+    "insert_slowdown": 1.9249864652182913,
+    "insert_size_growth": 1.530715396578538,
+    "environment": {
+      "python": "3.12.9",
+      "sqlite": "3.45.3",
+      "platform": "Windows-11-10.0.22631-SP0",
+      "cpu_count": 12,
+      "page_size": 4096,
+      "journal_mode": "delete",
+      "cache_size_kib": 65536,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    }
+  },
+  "tests": {
+    "day09": {
+      "passed": 8,
+      "total": 8
+    }
+  }
+}

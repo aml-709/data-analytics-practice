@@ -1,7 +1,7 @@
 stage,query,median_s,min_s,max_s,speedup_vs_before,result_equals_before
-before,q1,0.283127,0.268106,0.365376,1.00,True
-before,q2,0.099622,0.098298,0.102247,1.00,True
-index,q1,0.609987,0.519085,0.856730,0.46,True
-index,q2,0.019204,0.018814,0.022683,5.19,True
-covering_extra,q1,0.138116,0.134798,0.152432,2.05,True
-covering_extra,q2,0.005345,0.005127,0.005704,18.64,True
+before,q1,0.223145,0.216516,0.263110,1.00,True
+before,q2,0.079646,0.079392,0.080091,1.00,True
+index,q1,0.438185,0.427146,0.532875,0.51,True
+index,q2,0.020767,0.020276,0.021453,3.84,True
+covering_extra,q1,0.129508,0.128021,0.129945,1.72,True
+covering_extra,q2,0.004958,0.004861,0.005175,16.07,True

@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "status": "ok",
+  "mode": "daily",
+  "run": {
+    "started_at": "2026-12-07T14:12:03",
+    "finished_at": "2026-12-07T14:12:29",
+    "duration_s": 25.39,
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "seed": 42,
+  "seed_is_placeholder": true,
+  "error": null,
+  "warnings": [
+    "seed 42 — заглушка из стартового кода: укажите свой seed в day06/config.py"
+  ],
+  "stages": [
+    {
+      "name": "preflight",
+      "title": "проверка окружения",
+      "status": "ok",
+      "seconds": 0.11,
+      "checks": 13
+    },
+    {
+      "name": "generate",
+      "title": "день 6: генерация 100k",
+      "status": "ok",
+      "seconds": 0.95,
+      "rows": 100000
+    },
+    {
+      "name": "analyze",
+      "title": "день 6: показатели и графики",
+      "status": "ok",
+      "seconds": 1.76
+    },
+    {
+      "name": "corrupt",
+      "title": "день 7: повреждения",
+      "status": "ok",
+      "seconds": 1.16,
+      "rows": 101000,
+      "affected_share": 0.086
+    },
+    {
+      "name": "clean",
+      "title": "день 7: очистка",
+      "status": "ok",
+      "seconds": 1.75,
+      "clean": 96600,
+      "quarantine_share": 0.033663,
+      "rule": "ok"
+    },
+    {
+      "name": "reconcile",
+      "title": "день 7: сверка выручки",
+      "status": "ok",
+      "seconds": 0.9
+    },
+    {
+      "name": "segment",
+      "title": "день 8: сегментация",
+      "status": "ok",
+      "seconds": 2.15
+    },
+    {
+      "name": "forecast",
+      "title": "день 10: прогноз",
+      "status": "ok",
+      "seconds": 1.87
+    },
+    {
+      "name": "tests",
+      "title": "тесты дней 7, 8, 10",
+      "status": "ok",
+      "seconds": 14.23
+    },
+    {
+      "name": "guard",
+      "title": "защита от больших файлов",
+      "status": "ok",
+      "seconds": 0.51,
+      "limit_mb": 20
+    }
+  ],
+  "data": {
+    "raw_rows": 100000,
+    "corrupted_rows": 101000,
+    "clean_rows": 96600,
+    "duplicate_rows": 1000,
+    "quarantine_rows": 3400,
+    "corrupted_share": 0.086
+  },
+  "cleaning": {
+    "input_rows": 101000,
+    "clean": 96600,
+    "duplicates": 1000,
+    "quarantine": 3400,
+    "quarantine_share": 0.033663,
+    "duplicates_share": 0.009901,
+    "balance_ok": true,
+    "rules_version": "1.0",
+    "quarantine_by_reason": {
+      "invalid_date": 400,
+      "negative_price": 400,
+      "non_positive_quantity": 400,
+      "price_differs_from_catalog": 400,
+      "unknown_status": 400,
+      "invalid_quantity": 300,
+      "missing_sale_id": 300,
+      "missing_date": 111,
+      "missing_status": 105,
+      "missing_order_id": 102,
+      "missing_product_id": 99,
+      "missing_category": 97,
+      "missing_quantity": 97,
+      "missing_price": 95,
+      "missing_customer_id": 94
+    }
+  },
+  "revenue": {
+    "original_paid": 3926405610,
+    "clean_paid": 3792609066,
+    "lost_in_quarantine": 133796544,
+    "lost_percent": 3.408,
+    "explained_by_quarantine": 133796544,
+    "unexplained": 0,
+    "duplicates_not_double_counted": 41502124
+  },
+  "segments": {
+    "as_of": "2026-01-01",
+    "customers": 11915,
+    "orders": 59787,
+    "at_risk_days": 90,
+    "table": [
+      {
+        "segment": "Новые",
+        "customers": 61,
+        "customers_share_pct": 0.5,
+        "revenue": 5707110,
+        "revenue_share_pct": 0.2
+      },
+      {
+        "segment": "Постоянные",
+        "customers": 8629,
+        "customers_share_pct": 72.4,
+        "revenue": 3109297801,
+        "revenue_share_pct": 82.0
+      },
+      {
+        "segment": "В зоне риска",
+        "customers": 2341,
+        "customers_share_pct": 19.7,
+        "revenue": 589058592,
+        "revenue_share_pct": 15.5
+      },
+      {
+        "segment": "Прочие",
+        "customers": 884,
+        "customers_share_pct": 7.4,
+        "revenue": 88545563,
+        "revenue_share_pct": 2.3
+      }
+    ]
+  },
+  "forecast": {
+    "scenario": "прогноз на 1 день вперёд с ежедневным обновлением",
+    "period_end": "2025-12-31",
+    "test_period": [
+      "2025-12-02",
+      "2025-12-31"
+    ],
+    "test_days": 30,
+    "mean_daily_revenue_test": 14550384.5,
+    "mae": {
+      "naive7": 1773753.4,
+      "rolling7": 1439202.761904762,
+      "rolling14": 1451426.1571428566
+    },
+    "mae_pct_of_mean": {
+      "naive7": 0.12190422871643013,
+      "rolling7": 0.09891166531748778,
+      "rolling14": 0.09975173901025479
+    },
+    "chosen_window": 14,
+    "best_model": "rolling14",
+    "same_winner_on_validation": true,
+    "difference_within_noise_on_test": true,
+    "next_day": {
+      "target_date": "2026-01-01",
+      "naive7": 12270811.0,
+      "rolling7": 13898160.142857144,
+      "rolling14": 14550927.714285715
+    }
+  },
+  "custom": {
+    "metric": {
+      "name": "Концентрация выручки",
+      "top_share_of_clients": 0.1,
+      "top_clients": 1192,
+      "value": 0.23491,
+      "definition": "доля выручки, которую приносят 10% самых доходных клиентов",
+      "source": "day08/data/customer_segments.csv"
+    },
+    "rule": {
+      "name": "Доля карантина",
+      "value": 0.033663,
+      "warn_threshold": 0.05,
+      "max_threshold": 0.1,
+      "status": "ok",
+      "description": "карантин ≤ 10% входных строк (предупреждение от 5%); выше порога конвейер останавливается и не подменяет принятые данные"
+    }
+  },
+  "charts": {
+    "day06": [
+      "day06/charts/category_share.png",
+      "day06/charts/monthly_revenue.png",
+      "day06/charts/order_check_distribution.png",
+      "day06/charts/top10_products.png"
+    ],
+    "day08": [
+      "day08/charts/segments.png",
+      "day08/charts/recency_monetary.png",
+      "day08/charts/pause_distribution.png"
+    ],
+    "day10": [
+      "day10/charts/forecast_vs_actual.png",
+      "day10/charts/weekday_pattern.png",
+      "day10/charts/monthly_pattern.png"
+    ]
+  },
+  "files": {
+    "day06/data/sales_100k.csv": "ac1efb0216767608a78ac879016fcb0ab1e91662eb6ba9e582633301c26bc359",
+    "day07/data/sales_corrupted.csv": "d3ba62ffe329d0c769a0cbafba7c4875a6262d1b81f7ac03d00f75bb6cc2897c",
+    "day07/data/clean/sales.csv": "5f79546bba44e281a4e3234c4f3cb000212dca462813c9561ce4157c7f4417ab",
+    "day07/data/clean/quarantine.csv": "9295adbe829f7f78022948589169f4ab8a3dae6fb649817e474591d570975ada",
+    "day08/data/customer_segments.csv": "b32893c92a43eae466aa8de7d3addfda26ede7d98086e71859b1045c6bdecf1a",
+    "day10/data/test_forecasts.csv": "35e122cf54e186ebe19cf0aec0db2dd73dc9275a8503fb78612d072ab470a358"
+  },
+  "tests": {
+    "day07": {
+      "passed": 12,
+      "total": 12
+    },
+    "day08": {
+      "passed": 10,
+      "total": 10
+    },
+    "day10": {
+      "passed": 11,
+      "total": 11
+    }
+  },
+  "sql_experiment": {
+    "source": "day11/output/summary_benchmark.json",
+    "run_started_at": "2026-12-07T14:11:13",
+    "seed": 42,
+    "rows": 1000000,
+    "selectivity": {
+      "q1": {
+        "matched_rows": 487777,
+        "share": 0.487777
+      },
+      "q2": {
+        "matched_rows": 20433,
+        "share": 0.020433
+      }
+    }
+  }
+}

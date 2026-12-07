@@ -1,7 +1,7 @@
 {
   "batches": 20,
   "rows_loaded": 1000000,
-  "load_seconds": 3.35,
+  "load_seconds": 2.48,
   "db_size_bytes": 52715520,
   "sql": {
     "count": 1000000,

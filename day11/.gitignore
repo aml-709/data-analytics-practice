@@ -1,0 +1,6 @@
+# Временные и служебные файлы конвейера
+output/.staging/
+output/*.tmp
+output/run_log.jsonl
+__pycache__/
+*.pyc

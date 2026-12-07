@@ -1,0 +1,29 @@
+{
+  "mode": "benchmark",
+  "seed": 42,
+  "identical": true,
+  "different_fields": [],
+  "duplicates": [
+    {
+      "duplicate_sale_id_in_db": 0,
+      "rows": 1000000
+    },
+    {
+      "duplicate_sale_id_in_db": 0,
+      "rows": 1000000
+    }
+  ],
+  "no_duplicates": true,
+  "rows_equal": true,
+  "runs": [
+    {
+      "started_at": "2026-12-07T09:03:29",
+      "duration_s": 21.18
+    },
+    {
+      "started_at": "2026-12-07T09:03:51",
+      "duration_s": 21.93
+    }
+  ],
+  "compared": "все показатели, кроме времени запуска, длительностей и замеров скорости"
+}
